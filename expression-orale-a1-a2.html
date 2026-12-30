@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expression Orale Niveau A1-A2</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: #f5f7fa;
+      color: #1a1a1a;
+      line-height: 1.5;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+      color: #098642;
+    }
+    .subtitle {
+      color: #555;
+      font-size: 0.95rem;
+    }
+    .viewer-wrapper {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .iframe-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 141%; /* aspect ratio aproximado del documento */
+      height: 0;
+    }
+    .iframe-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    button, .btn {
+      background: #098642;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.1s;
+    }
+    button:hover, .btn:hover {
+      background: #076c36;
+    }
+    button:active, .btn:active {
+      transform: scale(0.98);
+    }
+    button.secondary {
+      background: #555;
+    }
+    button.secondary:hover {
+      background: #333;
+    }
+    .note {
+      background: #fff8e6;
+      border-left: 4px solid #f0b429;
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      color: #5a4a00;
+    }
+    .note strong {
+      color: #3d3200;
+    }
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.85rem;
+      color: #888;
+    }
+    @media (max-width: 600px) {
+      .iframe-container {
+        padding-bottom: 160%;
+      }
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      button, .btn {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Expression Orale Niveau A1-A2</h1>
+      <p class="subtitle">Visor del documento · 123 páginas</p>
+    </header>
+
+    <div class="viewer-wrapper">
+      <div class="iframe-container">
+        <iframe
+          class="scribd_iframe_embed"
+          title="Expression Orale Niveau A1-A2"
+          src="https://www.scribd.com/embeds/517022024/content?start_page=1&view_mode=scroll&access_key=key-yMEfu2atsYmKHnffk7Xi"
+          tabindex="0"
+          data-auto-height="false"
+          data-aspect-ratio="0.7080062794348508"
+          scrolling="no"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn" href="https://es.scribd.com/document/517022024/Expression-Orale-Niveau-A1-A2" target="_blank" rel="noopener">
+        Abrir en Scribd
+      </a>
+      <button id="printBtn" class="secondary">
+        Imprimir / Guardar como PDF
+      </button>
+      <button id="copyLinkBtn">
+        Copiar enlace del documento
+      </button>
+    </div>
+
+    <div class="note">
+      <strong>Nota sobre la descarga del PDF:</strong><br>
+      Por restricciones de seguridad del navegador (política del mismo origen), no es posible extraer ni descargar automáticamente el PDF completo directamente desde el iframe de Scribd. El contenido se carga de forma protegida.<br><br>
+      Opciones recomendadas:
+      <ul style="margin: 8px 0 0 18px;">
+        <li>Usa el botón <strong>Imprimir / Guardar como PDF</strong> y selecciona “Guardar como PDF” en el diálogo de impresión del navegador (funciona mejor si el visor carga todas las páginas).</li>
+        <li>Abre el documento en Scribd y usa las opciones de descarga o impresión que ofrezca la plataforma (puede requerir cuenta).</li>
+        <li>Si el documento es de dominio público o tienes permiso, puedes usar herramientas externas de forma responsable.</li>
+      </ul>
+    </div>
+
+    <footer>
+      Documento original: <a href="https://es.scribd.com/document/517022024/Expression-Orale-Niveau-A1-A2" target="_blank">Scribd</a> · Subido por Maria
+    </footer>
+  </div>
+
+  <script>
+    // Copiar enlace
+    document.getElementById('copyLinkBtn').addEventListener('click', async () => {
+      const url = 'https://es.scribd.com/document/517022024/Expression-Orale-Niveau-A1-A2';
+      try {
+        await navigator.clipboard.writeText(url);
+        const btn = document.getElementById('copyLinkBtn');
+        const original = btn.textContent;
+        btn.textContent = '¡Enlace copiado!';
+        setTimeout(() => btn.textContent = original, 2000);
+      } catch (err) {
+        alert('No se pudo copiar. Enlace: ' + url);
+      }
+    });
+
+    // Imprimir (abre el diálogo de impresión del iframe si es posible, o de la página)
+    document.getElementById('printBtn').addEventListener('click', () => {
+      const iframe = document.querySelector('iframe');
+      try {
+        // Intenta imprimir el contenido del iframe (puede fallar por CORS)
+        iframe.contentWindow.focus();
+        iframe.contentWindow.print();
+      } catch (e) {
+        // Si falla, imprime la página actual (el usuario puede ajustar)
+        alert('No se puede acceder al contenido del iframe por seguridad. Se abrirá el diálogo de impresión de esta página.\n\nConsejo: abre el documento en Scribd y usa Ctrl+P / Cmd+P allí.');
+        window.print();
+      }
+    });
+  </script>
+</body>
+</html>
